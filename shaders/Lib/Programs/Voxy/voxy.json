@@ -1,0 +1,26 @@
+{
+    "unusedSettings": "
+        #include "/Lib/Settings.glsl"
+    ",
+    "version": 1,
+    "excludeLodsFromVanillaDepth": true,
+    "opaqueDrawBuffers": [0, 3, 5],
+    "translucentDrawBuffers": [16, 17],
+    "blending": {"-1": "off"},
+#ifdef TAA
+    "taaOffset": "{ return taaJitter; }",
+#endif
+    "uniforms": [
+        "gbufferModelView",
+        "gbufferModelViewInverse",
+        "vxProjInv",
+        "cameraPosition",
+        "pixelSize",
+        "taaJitter",
+        "frameTimeCounter",
+        "wetness",
+        "eyeSnowySmooth",
+        "eyeNoPrecipitationSmooth"
+    ],
+    "samplers": ["noisetex"]
+}

@@ -1,2 +1,24 @@
 # iterationT-voxy-support
-A renewed version of iterationT 3.2.0. Fixed some issues.
+
+这是一个 iterationT 3.2.0 光影的更新支持改版，主要修复了 2 个问题和新增 1 个功能。
+
+## 修复
+
+- 修复低端显卡体积光消失的问题。
+- 修复 26.1 以后玩家实体半透明的问题。
+
+## 新增
+
+![Minecraft 26.3](./screenshots/voxy-sunset.png)
+
+现在！支持！Voxy！伟大无需多言。
+
+## 注意事项
+
+虽然现在已有 ITRP，但总有人没有流畅运行的高配机型，他们需要 iterationT。
+
+这个项目是许愿式编程的成功案例，每一行代码都由 gpt-6.1-sol 大力飞砖而改成。唯一的我写的东西就是这个 readme 了。
+
+## 致谢
+
+原作者 [Tahnass](https://www.minegraph.cn/user/6)。
