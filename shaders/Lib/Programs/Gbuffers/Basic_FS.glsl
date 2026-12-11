@@ -1,6 +1,15 @@
 //Basic_FS
 
 
+#if defined IS_IRIS && MC_VERSION >= 260300
+	#extension GL_ARB_shader_image_load_store : require
+	// Explicit early tests keep WATER_MASK's depth write even when we discard
+	// below. A normal discard would also remove the boat's water occlusion.
+	layout(early_fragment_tests) in;
+	flat in float isBoatWaterMask;
+#endif
+
+
 #include "/Lib/Settings.glsl"
 #include "/Lib/Utilities.glsl"
 
@@ -19,6 +28,12 @@ flat in float isLine;
 
 
 void main(){
+	#if defined IS_IRIS && MC_VERSION >= 260300
+		// Iris 26.3 only masks color output 0 for this depth-only draw. Discard
+		// suppresses ALL MRT outputs; early_fragment_tests preserves its depth.
+		if (isBoatWaterMask > 0.5) discard;
+	#endif
+
 	vec4 albedo = color;
 
 	vec2 mcLightmap = blockLight;
