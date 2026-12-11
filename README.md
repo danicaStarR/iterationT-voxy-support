@@ -1,6 +1,6 @@
 # iterationT-voxy-support
 
-这是一个 iterationT 3.2.0 光影的更新支持改版，主要修复了 2 个问题和新增 1 个功能。
+这是一个 iterationT 3.2.0 光影的更新支持改版，主要修复了多个问题和新增 1 个功能。
 
 ## 下载
 
