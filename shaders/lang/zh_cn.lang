@@ -609,6 +609,24 @@ option.FLARE_GHOSTING=炫光鬼影
 option.GLARE_FLARE_SHADOWBASED=基于阴影遮蔽 §c[!]§r
 option.GLARE_FLARE_SHADOWBASED.comment=基于阴影的眩光与炫光遮蔽. §c[!]§r 可能出现遮蔽错误. §7§o性能影响: §a低
 
+screen.SUN_STRONG_GLARE_SETTING=§6太阳强炫光设置
+option.SUN_STRONG_GLARE=太阳强炫光
+option.SUN_STRONG_GLARE.comment=电影风格的暖白强太阳光、金橙色镜头光条、镜头鬼影与可选场景遮挡光束. 默认关闭；仅主世界太阳生效.
+option.SUN_STRONG_GLARE_STRENGTH=强炫光强度
+option.SUN_STRONG_GLARE_STRENGTH.comment=控制太阳光晕、镜头光条与鬼影的总体曝光；默认 5.0.
+option.SUN_STRONG_GLARE_SIZE=光晕范围
+option.SUN_STRONG_GLARE_SIZE.comment=控制宽光晕的范围；随视场角缩放，默认 1.0.
+option.SUN_STRONG_GLARE_STREAK=横向光条强度
+option.SUN_STRONG_GLARE_STREAK.comment=控制金橙色横向镜头光条的强度；默认 3.0，设为 0 可单独关闭.
+option.SUN_STRONG_GLARE_STREAK_OFFSET=光条偏移
+option.SUN_STRONG_GLARE_STREAK_OFFSET.comment=控制水平光条相对太阳的垂直偏移；默认 0.0 穿过太阳中心，增加偏移可模拟离轴反射.
+option.SUN_STRONG_GLARE_GHOSTS=镜头鬼影强度
+option.SUN_STRONG_GLARE_GHOSTS.comment=控制沿镜头轴分布的暖色柔光和环状鬼影；设为 0 可关闭.
+option.SUN_STRONG_GLARE_RAYS=场景遮挡光束
+option.SUN_STRONG_GLARE_RAYS.comment=根据场景深度沿太阳方向检测遮挡，在天空边缘添加轻微屏幕空间光束；需要额外深度采样，可能增加少量 GPU 开销.
+option.SUN_STRONG_GLARE_RAY_STRENGTH=光束强度
+option.SUN_STRONG_GLARE_RAY_STRENGTH.comment=调节场景遮挡产生的淡金色屏幕空间光束；设为 0 可保留开关但关闭光束.
+
 
 screen.COLOR=§c色彩调整
 option.TONEMAP_OPERATOR=§cTonemap类型

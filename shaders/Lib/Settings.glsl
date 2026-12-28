@@ -424,6 +424,16 @@
 	#define FLARE_BRIGHTNESS 	1.0 // [0.1 0.2 0.3 0.5 0.7 1.0 1.5 2.0 3.0 5.0 7.0 10.0 15.0 20.0]
   //#define GLARE_FLARE_SHADOWBASED
 
+//Battlefield-inspired solar optics (independent of the legacy lens effects).
+  //#define SUN_STRONG_GLARE
+	#define SUN_STRONG_GLARE_STRENGTH 5.0 // [0.0 0.25 0.5 0.75 1.0 1.25 1.5 2.0 2.5 3.0 4.0 5.0]
+	#define SUN_STRONG_GLARE_SIZE 1.0 // [0.5 0.65 0.8 1.0 1.15 1.3 1.5 1.8 2.0]
+	#define SUN_STRONG_GLARE_STREAK 3.0 // [0.0 0.25 0.5 0.75 1.0 1.25 1.5 2.0 3.0]
+	#define SUN_STRONG_GLARE_STREAK_OFFSET 0.0 // [0.0 0.02 0.04 0.06 0.085 0.10 0.12 0.15]
+	#define SUN_STRONG_GLARE_GHOSTS 2.0 // [0.0 0.25 0.5 0.65 0.75 1.0 1.5 2.0]
+  //#define SUN_STRONG_GLARE_RAYS
+	#define SUN_STRONG_GLARE_RAY_STRENGTH 1.0 // [0.0 0.1 0.2 0.35 0.5 0.65 0.8 1.0]
+
 //Color---------------------------------
 	#define TONEMAP_OPERATOR AgX // [AgX ACES None]
 

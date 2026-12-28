@@ -27,7 +27,7 @@ out float timeMidnight;
 #endif
 
 #ifdef VS_SUN_VISIBILITY
-	#if defined LENS_GLARE || defined LENS_FLARE
+	#if defined LENS_GLARE || defined LENS_FLARE || defined SUN_STRONG_GLARE
 		#include "/Lib/Uniform/GbufferTransforms.glsl"
 
 		#ifdef GLARE_FLARE_SHADOWBASED
@@ -39,21 +39,25 @@ out float timeMidnight;
 
 		out vec2 sunCoord;
 		out float sunVisibility;
+		#ifdef SUN_STRONG_GLARE
+			out vec2 strongSunCoord;
+			out float strongSunVisibility;
+		#endif
 	#endif
 #endif
 
 
-#if (defined VS_SUN_VISIBILITY && !defined CAVE_MODE && (defined LENS_GLARE || defined LENS_FLARE)) || defined VS_SHADOW_HIGHLIGHT
+#if (defined VS_SUN_VISIBILITY && (defined LENS_GLARE || defined LENS_FLARE || defined SUN_STRONG_GLARE)) || defined VS_SHADOW_HIGHLIGHT
 	vec2 ProjectSky(vec3 dir, float tileSize){
 		float tileSizeDivide = 0.5 * tileSize - 1.5;
 		vec3 adir = abs(dir);
 
 		vec2 texel;
-		if (adir.x > adir.y && adir.x > adir.z){
+		if (adir.x >= adir.y && adir.x >= adir.z){
 			dir /= adir.x;
 			texel.x = dir.y * tileSizeDivide + tileSize * 0.5;
 			texel.y = dir.z * tileSizeDivide + tileSize * (step(0.0, dir.x) + 0.5);
-		}else if (adir.y > adir.x && adir.y > adir.z){
+		}else if (adir.y >= adir.x && adir.y >= adir.z){
 			dir /= adir.y;
 			texel.x = dir.x * tileSizeDivide + tileSize * 1.5;
 			texel.y = dir.z * tileSizeDivide + tileSize * (step(0.0, dir.y) + 0.5);
@@ -67,6 +71,10 @@ out float timeMidnight;
 
 		return texel * pixelSize;
 	}
+#endif
+
+#ifdef VS_SUN_VISIBILITY
+	#include "/Lib/IndividualFounctions/SunGlareVisibility.glsl"
 #endif
 
 void main(){
@@ -99,8 +107,12 @@ void main(){
 	#endif
 
 	#ifdef VS_SUN_VISIBILITY
+		#ifdef SUN_STRONG_GLARE
+			strongSunVisibility = SunGlareVisibility(worldSunVector, mat3(gbufferModelView) * worldSunVector, strongSunCoord);
+		#endif
 		#if defined LENS_GLARE || defined LENS_FLARE
 			#ifdef CAVE_MODE
+				sunCoord = vec2(0.5);
 				sunVisibility = 0.0;
 			#else
 				vec3 sunViewPos = shadowVector * 1e5;

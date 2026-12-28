@@ -270,7 +270,7 @@ void main(){
 	#endif
 
 	#ifdef DIMENSION_MAIN
-		#if defined LENS_GLARE || defined LENS_FLARE
+		#if defined LENS_GLARE || defined LENS_FLARE || defined SUN_STRONG_GLARE
 			color += CurveToLinear(texelFetch(colortex3, texelCoord, 0).rgb) * eyeBrightnessSmoothCurved;
 		#endif
 	#endif

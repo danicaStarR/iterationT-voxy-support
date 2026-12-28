@@ -69,7 +69,7 @@
 		float fovFactor = max(gbufferProjection[1][1], 2.0);
 
 
-		#ifdef LENS_GLARE
+		#if defined LENS_GLARE && !defined SUN_STRONG_GLARE
 			vec2 v = coord - sunPos;
 			float dist = length(v);
 			float gDist = dist * 13.0 / fovFactor;

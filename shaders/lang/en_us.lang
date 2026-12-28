@@ -436,6 +436,24 @@ option.FLARE_BRIGHTNESS=Flare Brightness
 option.FLARE_GHOSTING=Ghosting
 option.GLARE_FLARE_SHADOWBASED=Based on Shadow
 
+screen.SUN_STRONG_GLARE_SETTING=§6Strong Sun Glare Settings
+option.SUN_STRONG_GLARE=Strong Sun Glare
+option.SUN_STRONG_GLARE.comment=Cinematic warm solar bloom, amber anamorphic streak, lens ghosts and optional depth-aware screen-space shafts. Disabled by default. Overworld sun only.
+option.SUN_STRONG_GLARE_STRENGTH=Strong Glare Intensity
+option.SUN_STRONG_GLARE_STRENGTH.comment=Overall exposure for the bloom, streak and ghosts. Default: 5.0.
+option.SUN_STRONG_GLARE_SIZE=Glare Size
+option.SUN_STRONG_GLARE_SIZE.comment=Angular size of the broad glow, scaled with field of view. Default: 1.0.
+option.SUN_STRONG_GLARE_STREAK=Horizontal Streak Intensity
+option.SUN_STRONG_GLARE_STREAK.comment=Amber anamorphic streak brightness. Default: 3.0; set to 0 to disable it.
+option.SUN_STRONG_GLARE_STREAK_OFFSET=Streak Offset
+option.SUN_STRONG_GLARE_STREAK_OFFSET.comment=Vertical offset between the sun and anamorphic streak. Default 0.0 crosses the sun; increase for an off-axis reflection.
+option.SUN_STRONG_GLARE_GHOSTS=Lens Ghost Intensity
+option.SUN_STRONG_GLARE_GHOSTS.comment=Subtle warm axial ghost and ring brightness. Set to 0 to disable ghosts.
+option.SUN_STRONG_GLARE_RAYS=Scene-Occlusion Shafts
+option.SUN_STRONG_GLARE_RAYS.comment=Use scene depth along the sun direction to reveal subtle screen-space shafts near occluders. Adds a small number of depth samples and may have a minor GPU cost.
+option.SUN_STRONG_GLARE_RAY_STRENGTH=Ray Strength
+option.SUN_STRONG_GLARE_RAY_STRENGTH.comment=Strength of the subtle warm, depth-aware screen-space light shafts. Set to 0 to disable while keeping the toggle available.
+
 
 screen.COLOR=§cColor Adjustment
 option.TONEMAP_OPERATOR=§cTonemap

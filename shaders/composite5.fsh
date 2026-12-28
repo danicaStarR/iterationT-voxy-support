@@ -43,10 +43,15 @@ in vec3 colorTorchlight;
 in float timeNoon;
 in float timeMidnight;
 
-#if defined LENS_GLARE || defined LENS_FLARE || (defined VFOG && defined VFOG_BLOOM && !defined DOF)
+#if defined LENS_GLARE || defined LENS_FLARE || defined SUN_STRONG_GLARE || (defined VFOG && defined VFOG_BLOOM && !defined DOF)
 	layout(location = 1) out vec4 compositeOutput3;
 	in vec2 sunCoord;
 	in float sunVisibility;
+#endif
+
+#ifdef SUN_STRONG_GLARE
+	in vec2 strongSunCoord;
+	in float strongSunVisibility;
 #endif
 
 
@@ -66,6 +71,7 @@ in float timeMidnight;
 #include "/Lib/IndividualFounctions/UnderwaterVolumetricFog.glsl"
 #include "/Lib/IndividualFounctions/DOF.glsl"
 #include "/Lib/IndividualFounctions/LensGlareFlare.glsl"
+#include "/Lib/IndividualFounctions/SunStrongGlare.glsl"
 
 
 void WaterRefractionLite(inout vec3 color, MaterialMask mask, vec3 normal, vec3 worldPos, vec3 viewPos, float waterDist, float opaqueDist, float fogTimeFactor, float cloudShadow){
@@ -297,11 +303,16 @@ void main(){
 		compositeOutput1 = vec4(color.rgb, 0.0);
 	#endif
 
-	#if defined LENS_GLARE || defined LENS_FLARE || (defined VFOG && defined VFOG_BLOOM && !defined DOF)
+	#if defined LENS_GLARE || defined LENS_FLARE || defined SUN_STRONG_GLARE || (defined VFOG && defined VFOG_BLOOM && !defined DOF)
 		compositeOutput3 = vec4(0.0);
 
 		#if defined LENS_GLARE || defined LENS_FLARE
 			if (sunVisibility > 0.0 && isEyeInWater == 0) compositeOutput3.rgb = LensFlare();
+		#endif
+
+		#ifdef SUN_STRONG_GLARE
+			vec3 strongGlare = SunStrongGlare(texCoord, strongSunCoord, strongSunVisibility, colorSunlight);
+			compositeOutput3.rgb = LinearToCurve(CurveToLinear(compositeOutput3.rgb) + strongGlare);
 		#endif
 
 		#if defined VFOG && defined VFOG_BLOOM && !defined DOF
