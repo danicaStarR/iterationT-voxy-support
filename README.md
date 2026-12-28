@@ -1,6 +1,6 @@
 # iterationT-voxy-support
 
-这是一个 iterationT 3.2.0 光影的更新支持改版，主要修复了多个问题和新增 1 个功能。
+这是一个 iterationT 3.2.0 光影的更新支持改版，主要修复了多个问题和新增几个功能。
 
 ## 下载
 
@@ -14,9 +14,14 @@
 
 ## 新增
 
+## Voxy 支持
 ![Minecraft 26.3](./screenshots/voxy-sunset.png)
 
-现在！支持！Voxy！伟大无需多言。顺便说一下，经测试也支持 [SeedGen Vulkanite](https://www.bilibili.com/video/BV1VdSTzQE5R/?spm_id_from=333.337.top_right_bar_window_history.content.click&vd_source=f48a5771c2ebd159e1b23655b1dede25)
+现在！支持！Voxy！伟大无需多言。顺便说一下，经测试也支持 [SeedGen Vulkanite](https://www.bilibili.com/video/BV1VdSTzQE5R)
+
+## 其他
+
+- 战地同款核爆太阳
 
 # 结构
 
